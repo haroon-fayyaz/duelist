@@ -4,12 +4,12 @@ const current = Astro.url.pathname.replace(/\/$/, '') || base || '/';
 
 const links = [
   { href: `${base}/`, label: 'Home' },
-  { href: `${base}/support`, label: 'Support' },
-  { href: `${base}/privacy-policy`, label: 'Privacy Policy' },
+  { href: `${base}/support/`, label: 'Support' },
+  { href: `${base}/privacy-policy/`, label: 'Privacy Policy' },
 ];
 
 const isCurrent = (href: string) =>
-  href === `${base}/` ? current === (base || '/') : current === href;
+  href === `${base}/` ? current === (base || '/') : current === href.replace(/\/$/, '');
 ---
 
 <header class="site-header">

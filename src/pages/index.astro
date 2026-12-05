@@ -3,6 +3,8 @@ import MainLayout from '../layouts/MainLayout.astro';
 import Hero from '../components/Hero.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import CTA from '../components/CTA.astro';
+import StoreButtons from '../components/StoreButtons.astro';
+import { storeLinks } from '../stores';
 
 const icons = {
   currency: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/></svg>',
@@ -45,9 +47,9 @@ const features = [
     text: 'Export your renewals as an .ics file and import it into the calendar app you already use. The file is shared only where you choose.',
   },
   {
-    title: 'Plain JSON backup',
+    title: 'Backup and restore',
     icon: icons.download,
-    text: 'Back up your list to a file and restore it on another phone. The backup is plain JSON and is not encrypted, and the app says so before you save it.',
+    text: 'Back up your list to a file and restore it on another device. The standard backup is plain JSON and is not encrypted. On iPhone and iPad, Pro adds password-encrypted backups.',
   },
   {
     title: 'Payment method labels',
@@ -62,12 +64,12 @@ const features = [
   {
     title: 'Widget, lock, and themes',
     icon: icons.widget,
-    text: 'A home-screen widget, biometric lock using your phone’s own fingerprint or face unlock, hide-in-recents, and light and dark themes.',
+    text: 'A home-screen widget, app lock using your device’s own face, fingerprint, or passcode unlock, a hidden preview in the app switcher, and light and dark themes.',
   },
   {
-    title: 'English and Urdu',
+    title: 'Your language',
     icon: icons.globe,
-    text: 'The app includes an Urdu translation alongside English.',
+    text: 'Use DueList in English or Urdu. The iPhone and iPad app includes many more languages.',
   },
 ];
 
@@ -131,57 +133,57 @@ const steps = [
       <div class="section-header">
         <p class="eyebrow">Screens</p>
         <h2 id="showcase-title">Calm and readable, from the first screen.</h2>
-        <p>Real screens from the Android app. Amounts are shown exactly as entered, in the currency you chose.</p>
+        <p>Screens from the iPhone app, shown with sample data. Some features pictured need DueList Pro. Service names belong to their owners.</p>
       </div>
       <div class="showcase-grid">
         <figure class="shot">
           <div class="device">
             <img
-              src={`${import.meta.env.BASE_URL}images/overview.png`}
+              src={`${import.meta.env.BASE_URL}images/ios-overview.png`}
               width="720"
-              height="1600"
+              height="1564"
               loading="lazy"
               decoding="async"
-              alt="Overview screen with separate PKR, USD, and EUR monthly totals and a trial ending in two days."
+              alt="Overview screen with the monthly average, yearly total, and a trial ending in two days."
             />
           </div>
           <figcaption>
             <strong>Overview</strong>
-            Monthly and yearly totals per currency, a trial warning, and what renews this week.
+            Monthly average, yearly total, a trial warning, and charges by month.
           </figcaption>
         </figure>
 
         <figure class="shot">
           <div class="device">
             <img
-              src={`${import.meta.env.BASE_URL}images/subscriptions.png`}
+              src={`${import.meta.env.BASE_URL}images/ios-subscriptions.png`}
               width="720"
-              height="1600"
+              height="1564"
               loading="lazy"
               decoding="async"
-              alt="Subscriptions list showing each item with its amount, cycle, payment method, and next renewal date."
+              alt="Subscriptions list with search, filters, and each item’s price and renewal date."
             />
           </div>
           <figcaption>
             <strong>Subscriptions</strong>
-            Every item with its price, cycle, payment method, and next renewal date.
+            Every item with its price and next renewal date.
           </figcaption>
         </figure>
 
         <figure class="shot">
           <div class="device">
             <img
-              src={`${import.meta.env.BASE_URL}images/settings.png`}
+              src={`${import.meta.env.BASE_URL}images/ios-privacy.png`}
               width="720"
-              height="1600"
+              height="1564"
               loading="lazy"
               decoding="async"
-              alt="Settings screen with reminder time and lead time, calendar export, backup and restore, and the combined total option."
+              alt="Privacy screen explaining that data stays on the device."
             />
           </div>
           <figcaption>
-            <strong>Settings</strong>
-            Reminder timing, calendar export, plain JSON backup, and your data controls.
+            <strong>Privacy</strong>
+            Where your data lives and what can use the network.
           </figcaption>
         </figure>
       </div>
@@ -208,7 +210,7 @@ const steps = [
         <article class="card benefit">
           <span class="icon-badge" aria-hidden="true" set:html={icons.bell}></span>
           <h3>Reminders before the charge</h3>
-          <p>Renewal and trial reminders are scheduled on your phone, with generic lock-screen text. Some phone makers pause background work, so the app also catches up when you open it.</p>
+          <p>Renewal and trial reminders are scheduled on your phone, with generic lock-screen text. Opening the app refreshes the upcoming reminders.</p>
         </article>
         <article class="card benefit">
           <span class="icon-badge" aria-hidden="true" set:html={icons.wallet}></span>
@@ -219,13 +221,25 @@ const steps = [
     </div>
   </section>
 
+  <section class="section section--alt" id="pro" aria-labelledby="pro-title">
+    <div class="container prose">
+      <p class="eyebrow">Free and Pro</p>
+      <h2 id="pro-title">Start free on iPhone and iPad.</h2>
+      <p>The free plan covers 3 items in total. Deleting or cancelling an item does not free up its place.</p>
+      <p>DueList Pro adds unlimited subscriptions, spending charts, budgets, spend reports (CSV or PDF), extra reminders, encrypted backups, manage links, custom categories, and a spend forecast. It is offered as monthly, yearly, or one-time purchase options. The App Store shows the price before you buy.</p>
+    </div>
+  </section>
+
   <CTA
     id="get-app"
     heading="Start with the first renewal you want to remember."
-    text="DueList is an Android app. The Google Play link will be added here when the app is available to download."
+    text={storeLinks.length
+      ? 'DueList is made for iPhone, iPad, and Android.'
+      : 'DueList is made for iPhone, iPad, and Android. App Store and Google Play links will be added here when the app is available to download.'}
   >
-    <a class="btn btn--primary" href={`${import.meta.env.BASE_URL}support`}>Get help</a>
-    <a class="btn btn--ghost" href={`${import.meta.env.BASE_URL}privacy-policy`}>Read the privacy policy</a>
+    <StoreButtons />
+    <a class={`btn ${storeLinks.length ? 'btn--ghost' : 'btn--primary'}`} href={`${import.meta.env.BASE_URL}support/`}>Get help</a>
+    <a class="btn btn--ghost" href={`${import.meta.env.BASE_URL}privacy-policy/`}>Read the privacy policy</a>
   </CTA>
 </MainLayout>
 
@@ -292,7 +306,7 @@ const steps = [
     width: 100%;
     height: auto;
     border-radius: 1.5rem;
-    aspect-ratio: 720 / 1600;
+    aspect-ratio: 720 / 1564;
     object-fit: cover;
     object-position: top;
   }

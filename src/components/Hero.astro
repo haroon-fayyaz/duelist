@@ -1,10 +1,12 @@
 ---
+import StoreButtons from './StoreButtons.astro';
+import { storeLinks } from '../stores';
 ---
 
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Private subscription tracker</p>
+      <p class="eyebrow">Private subscription tracker for iPhone, iPad, and Android</p>
       <h1>Keep every renewal in view.</h1>
       <p class="lead">
         DueList tracks subscriptions, bills, and free trials on your phone. It warns you before
@@ -12,7 +14,11 @@
         including PKR.
       </p>
       <div class="btn-row">
-        <a class="btn btn--primary" href={`${import.meta.env.BASE_URL}#get-app`}>Get the app</a>
+        {storeLinks.length ? (
+          <StoreButtons />
+        ) : (
+          <a class="btn btn--primary" href={`${import.meta.env.BASE_URL}#get-app`}>Get the app</a>
+        )}
         <a class="btn btn--ghost" href={`${import.meta.env.BASE_URL}#features`}>See what it does</a>
       </div>
       <p class="trust">No account. No bank access. Your subscription list is never sent to us.</p>
@@ -21,10 +27,10 @@
     <div class="hero-visual" aria-hidden="false">
       <div class="device">
         <img
-          src={`${import.meta.env.BASE_URL}images/overview.png`}
+          src={`${import.meta.env.BASE_URL}images/ios-overview.png`}
           width="720"
-          height="1600"
-          alt="DueList Overview screen showing PKR and USD monthly totals, a trial ending in two days, and the list of renewals due this week."
+          height="1564"
+          alt="DueList on iPhone: Overview screen with the monthly average, yearly total, a trial ending in two days, and a chart of charges by month."
           fetchpriority="high"
           decoding="async"
         />
@@ -78,7 +84,7 @@
     width: 100%;
     height: auto;
     border-radius: 1.9rem;
-    aspect-ratio: 720 / 1600;
+    aspect-ratio: 720 / 1564;
     object-fit: cover;
     object-position: top;
   }

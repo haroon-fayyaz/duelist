@@ -1,0 +1,7 @@
+---
+import { storeLinks } from '../stores';
+---
+
+{storeLinks.map((store) => (
+  <a class="btn btn--primary" href={store.href} target="_blank" rel="noopener noreferrer">{store.label}</a>
+))}
